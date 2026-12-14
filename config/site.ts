@@ -5,7 +5,7 @@ export const siteConfig = {
   },
   author: "@henilshahdev",
   description:
-    "A beautiful collection of 80+ copy-and-paste widgets for your next project.",
+    "A beautiful collection of 110+ copy-and-paste widgets for your next project.",
   license: {
     name: "MIT",
     url: "https://github.com/wigggle-ui/ui/blob/main/LICENSE.md",
