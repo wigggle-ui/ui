@@ -12,6 +12,7 @@ import {
   LayoutDashboardIcon,
   LayoutGridCirclesIcon,
   TrophyIcon,
+  WalletIcon,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -73,6 +74,7 @@ export const MENU_LINKS: LinkItem[] = [
 type WidgetCategoryLinkItem = Omit<LinkItem, "icon"> & { icon: LucideIcon };
 
 export const WIDGET_CATEGORY_LINKS: WidgetCategoryLinkItem[] = [
+  // keep the categories sorted in alphabetical order by category name
   {
     href: "/widgets/calendar",
     icon: CalendarIcon,
@@ -87,6 +89,11 @@ export const WIDGET_CATEGORY_LINKS: WidgetCategoryLinkItem[] = [
     href: "/widgets/dashboard",
     icon: LayoutDashboardIcon,
     title: "Dashboard",
+  },
+  {
+    href: "/widgets/finance",
+    icon: WalletIcon,
+    title: "Finance",
   },
   {
     href: "/widgets/media",

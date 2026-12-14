@@ -34,6 +34,7 @@ export interface WidgetCategory {
 }
 
 export const categories: WidgetCategory[] = [
+  // keep the categories sorted in alphabetical order by category name
   {
     icon: CalendarIcon,
     name: "Calendar",
@@ -107,6 +108,21 @@ export const categories: WidgetCategory[] = [
         { name: "dashboard-sm-05" },
         { name: "dashboard-sm-06" },
         { name: "dashboard-sm-07" },
+      ],
+    },
+  },
+  {
+    icon: WalletIcon,
+    isNew: true,
+    name: "Finance",
+    slug: "finance",
+    widgets: {
+      lg: [],
+      md: [{ name: "finance-md-01" }, { name: "finance-md-02" }],
+      sm: [
+        { name: "finance-sm-01" },
+        { name: "finance-sm-02" },
+        { name: "finance-sm-03" },
       ],
     },
   },
@@ -196,21 +212,6 @@ export const categories: WidgetCategory[] = [
         { name: "sports-sm-05" },
         { name: "sports-sm-06" },
         { name: "sports-sm-07" },
-      ],
-    },
-  },
-  {
-    icon: WalletIcon,
-    isNew: true,
-    name: "Finance",
-    slug: "finance",
-    widgets: {
-      lg: [],
-      md: [{ name: "finance-md-01" }, { name: "finance-md-02" }],
-      sm: [
-        { name: "finance-sm-01" },
-        { name: "finance-sm-02" },
-        { name: "finance-sm-03" },
       ],
     },
   },
