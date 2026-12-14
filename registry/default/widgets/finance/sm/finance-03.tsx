@@ -70,10 +70,7 @@ const WidgetDemo = () => {
   const point = coords[active];
 
   return (
-    <Widget
-      className="group transition-all duration-300 hover:shadow-lg motion-safe:hover:-translate-y-1"
-      design="mumbai"
-    >
+    <Widget design="mumbai">
       <WidgetHeader>
         <WidgetTitle>
           <Text variant="muted-foreground">

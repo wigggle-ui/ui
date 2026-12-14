@@ -29,10 +29,7 @@ const WidgetDemo = () => {
   }, []);
 
   return (
-    <Widget
-      className="group transition-all duration-300 hover:shadow-lg motion-safe:hover:-translate-y-1"
-      design="mumbai"
-    >
+    <Widget className="group" design="mumbai">
       <WidgetContent>
         <div className="relative size-28">
           <svg

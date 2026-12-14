@@ -54,11 +54,7 @@ const WidgetDemo = () => {
   );
 
   return (
-    <Widget
-      className="transition-all duration-300 hover:shadow-lg motion-safe:hover:-translate-y-1"
-      design="mumbai"
-      size="md"
-    >
+    <Widget design="mumbai" size="md">
       <WidgetHeader className="items-center">
         <WidgetTitle>
           <Text variant="muted-foreground">
