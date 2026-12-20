@@ -4,7 +4,7 @@ import { Renderer, Program, Mesh, Triangle, Texture } from "ogl";
 import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 
-import "./ElectricLogo.css";
+import "./electric-logo.css";
 
 const BOLT = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><path d="M39 3 12 37h17l-4 24 27-34H35z" fill="#fff"/></svg>'
