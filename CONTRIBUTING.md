@@ -23,8 +23,10 @@ Thank you for your interest in contributing to Wigggle UI! We appreciate your su
 4. **Create a new branch for your changes**
 
    ```bash
-   git checkout -b my-new-branch
+   git checkout -b feat/my-new-widget
    ```
+
+   Branch names must be `feat/*`, `fix/*`, `docs/*`, `refactor/*` or `chore/*`, in lowercase kebab-case. See [Code conventions](#code-conventions).
 
 5. **Install dependencies**
 
@@ -42,6 +44,21 @@ Thank you for your interest in contributing to Wigggle UI! We appreciate your su
    ```bash
    pnpm dev
    ```
+
+## Code conventions
+
+Git hooks (installed by `pnpm i`) and CI enforce these. `pnpm check` runs the lint and format part locally.
+
+| What | Convention | Enforced by |
+| --- | --- | --- |
+| Branches | `feat/*`, `fix/*`, `docs/*`, `refactor/*`, `chore/*`, lowercase kebab-case | `pre-push` hook, CI |
+| Files and folders | kebab-case (`electric-logo.tsx`). Next.js routes like `[slug]` and `(group)` are fine | `filename-case` lint rule, `pre-commit` hook, CI |
+| Functions and variables | camelCase | `naming/convention` lint rule (`scripts/naming-plugin.mjs`) |
+| Components and types | PascalCase | `naming/convention` |
+| Constants | UPPER_SNAKE_CASE | `naming/convention` |
+| TypeScript and React | no `any`, no unused variables or imports, typed props | Ultracite (`pnpm check`) |
+
+Keep components small and follow the Next.js App Router conventions. The `ultracite` skill in `.agents/skills` describes the rest of the code standards.
 
 ## Adding a New Widget
 
