@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { MENU_LINKS } from "@/config/links";
 import { siteConfig } from "@/config/site";
 
+import { ChristmasLogo } from "./christmas-logo";
+
 const SiteHeader = () => (
   <header className="bg-background border-border sticky inset-x-0 top-0 z-50 flex h-16 w-full items-center justify-between border-b px-6">
     <div className="flex items-center justify-start gap-3 md:gap-6">
@@ -15,7 +17,8 @@ const SiteHeader = () => (
         <MobileNav />
       </div>
       <Link className="group flex items-center justify-center gap-1.5" href="/">
-        <Icons.Logo />
+        {/* <Icons.Logo /> */}
+        <ChristmasLogo />
         Wigggle UI
       </Link>
       <div className="hidden md:flex md:items-center md:justify-start md:gap-4">

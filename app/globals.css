@@ -79,9 +79,179 @@
   --color-dither-orange: var(--dither-color-orange);
   --color-dither-red: var(--dither-color-red);
   --color-dither-grey: var(--dither-color-grey);
+  --color-christmas-snow: var(--christmas-snow);
+  --color-christmas-snowfall-green: var(--christmas-snowfall-green);
+  --color-christmas-pine: var(--christmas-pine);
+  --color-christmas-pine-dark: var(--christmas-pine-dark);
+  --color-christmas-gold: var(--christmas-gold);
+  --color-christmas-cream: var(--christmas-cream);
+  --color-christmas-gift-red: var(--christmas-gift-red);
+  --color-christmas-gift-inner: var(--christmas-gift-inner);
+  --color-christmas-gift-gold: var(--christmas-gift-gold);
+  --color-christmas-bow-dark: var(--christmas-bow-dark);
+  --color-christmas-bow-bright: var(--christmas-bow-bright);
+  --color-christmas-lights-gold: var(--christmas-lights-gold);
+  --color-christmas-candy-cream: var(--christmas-candy-cream);
+  --color-christmas-red: var(--christmas-red);
+  --color-christmas-red-dark: var(--christmas-red-dark);
+  --color-christmas-ribbon: var(--christmas-ribbon);
+  --color-christmas-brown: var(--christmas-brown);
+  --color-christmas-tag: var(--christmas-tag);
+  --color-christmas-night: var(--christmas-night);
+  --color-christmas-wire-green: var(--christmas-wire-green);
+  --color-christmas-bulb-cap: var(--christmas-bulb-cap);
+  --color-christmas-candy-green: var(--christmas-candy-green);
+  --color-christmas-candy-inner: var(--christmas-candy-inner);
+  --color-christmas-candy-red: var(--christmas-candy-red);
+  --color-christmas-frost: var(--christmas-frost);
+  --color-christmas-mint: var(--christmas-mint);
+  --color-christmas-leaf-dark: var(--christmas-leaf-dark);
+  --color-christmas-berry-red: var(--christmas-berry-red);
+}
+
+@theme {
+  --animate-fall: fall 2.4s linear infinite;
+  --animate-swing: swing 1.4s ease-in-out infinite;
+  --animate-wiggle: wiggle 0.7s ease-in-out infinite;
+  --animate-twinkle: twinkle 1.2s ease-in-out infinite;
+  --animate-blink: blink 0.9s ease-in-out infinite;
+  --animate-stripes: stripes 0.8s linear infinite;
+  --animate-show: show 20s ease-in-out infinite;
+  --animate-turn: turn 8s linear infinite;
+  --animate-hop: hop 1.2s ease-in-out infinite;
+  --animate-floor: floor 20s ease-in-out infinite;
+
+  @keyframes fall {
+    0% {
+      translate: 0 -30px;
+      opacity: 0;
+    }
+    20%,
+    80% {
+      opacity: 1;
+    }
+    100% {
+      translate: 8px 60px;
+      opacity: 0;
+    }
+  }
+  @keyframes swing {
+    0%,
+    100% {
+      rotate: -9deg;
+    }
+    50% {
+      rotate: 12deg;
+    }
+  }
+  @keyframes wiggle {
+    0%,
+    100% {
+      rotate: -5deg;
+      scale: 1;
+    }
+    50% {
+      rotate: 5deg;
+      scale: 1.07;
+    }
+  }
+  @keyframes twinkle {
+    50% {
+      scale: 0.35;
+      opacity: 0.4;
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0.3;
+    }
+  }
+  @keyframes turn {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @keyframes stripes {
+    to {
+      translate: 32px 0;
+    }
+  }
+  @keyframes hop {
+    50% {
+      translate: 0 -9px;
+    }
+  }
+  @keyframes show {
+    0% {
+      visibility: visible;
+      transform: perspective(900px) rotateY(-90deg) scale(0.85);
+    }
+    2.5% {
+      transform: perspective(900px) rotateY(6deg) scale(1.04);
+    }
+    4%,
+    22% {
+      transform: perspective(900px) rotateY(0deg) scale(1);
+    }
+    24.99% {
+      visibility: visible;
+    }
+    25% {
+      visibility: hidden;
+      transform: perspective(900px) rotateY(90deg) scale(0.85);
+    }
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes floor {
+    0%,
+    100% {
+      scale: 0.25 1;
+      opacity: 0.08;
+    }
+    12%,
+    85% {
+      scale: 1;
+      opacity: 0.25;
+    }
+  }
+}
+
+@utility part {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 :root {
+  --christmas-snow: #f1f1f7;
+  --christmas-snowfall-green: #00432b;
+  --christmas-pine: #2f9460;
+  --christmas-pine-dark: #0d6b40;
+  --christmas-gold: #ffc94a;
+  --christmas-cream: #fffaf0;
+  --christmas-gift-red: #b90713;
+  --christmas-gift-inner: #9b0510;
+  --christmas-gift-gold: #ffd45c;
+  --christmas-bow-dark: #c90d18;
+  --christmas-bow-bright: #f72a32;
+  --christmas-lights-gold: #ffcc55;
+  --christmas-candy-cream: #fff5e2;
+  --christmas-red: #e5141f;
+  --christmas-red-dark: #8a1a10;
+  --christmas-ribbon: #f6a93b;
+  --christmas-brown: #8a4b25;
+  --christmas-tag: #fff1d6;
+  --christmas-night: #0f1f1b;
+  --christmas-wire-green: #14643f;
+  --christmas-bulb-cap: #526b35;
+  --christmas-candy-green: #046b3d;
+  --christmas-candy-inner: #004c2e;
+  --christmas-candy-red: #e01b2a;
+  --christmas-frost: #80c9a0;
+  --christmas-mint: #9bdbb8;
+  --christmas-leaf-dark: #003c27;
+  --christmas-berry-red: #d90d1c;
   --radius: 0.625rem;
   --background: oklch(1 0 0); /* White */
   --foreground: oklch(0.145 0 0); /* Neutral 950 */
