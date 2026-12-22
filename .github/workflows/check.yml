@@ -1,0 +1,44 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Format, lint and naming rules
+        run: pnpm check
+
+      - name: Branch name
+        # bots (dependabot, vercel) pick their own branch names
+        if: github.event_name == 'pull_request' && !endsWith(github.actor, '[bot]')
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: sh scripts/check-names.sh branch "$BRANCH"
+
+      - name: Added file and folder names
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.base_ref }}
+        run: git diff --name-only --diff-filter=AR "origin/$BASE...HEAD" | sh scripts/check-names.sh paths
