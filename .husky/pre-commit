@@ -24,3 +24,6 @@ else
   echo "✨ Files formatted by Ultracite"
 fi
 # ultracite end
+
+# Newly added or renamed paths must be kebab-case
+git diff --cached --name-only --diff-filter=AR | sh scripts/check-names.sh paths || exit 1

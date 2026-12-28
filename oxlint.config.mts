@@ -7,5 +7,6 @@ import shadcn from "ultracite/oxlint/shadcn";
 export default defineConfig({
   extends: [core, react, next, shadcn],
   ignorePatterns: core.ignorePatterns,
-  jsPlugins: shadcn.jsPlugins,
+  jsPlugins: [...shadcn.jsPlugins, "./scripts/naming-plugin.mjs"],
+  rules: { "naming/convention": "error" },
 });
